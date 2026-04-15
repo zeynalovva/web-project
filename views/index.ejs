@@ -1,0 +1,87 @@
+<%- include('partials/header') %>
+
+<main>
+  <!-- search section -->
+  <section class="hero">
+    <div class="container">
+      <h1 class="hero__title">Avtomobilinizi bizimlə tapın</h1>
+      <p class="hero__subtitle">Minlərlə elan arasından sizə uyğun olanı seçin</p>
+
+      <form class="search-form" action="/search" method="GET">
+        <div class="search-form__grid">
+          <div class="form-group">
+            <label for="make" class="form-label">Marka</label>
+            <select name="make" id="make" class="form-select">
+              <option value="">Bütün markalar</option>
+              <% makes.forEach(m => { %>
+                <option value="<%= m %>"><%= m %></option>
+              <% }) %>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="model" class="form-label">Model</label>
+            <input type="text" name="model" id="model" class="form-input" placeholder="Məs: E 220 d">
+          </div>
+          <div class="form-group">
+            <label for="minPrice" class="form-label">Min qiymət</label>
+            <input type="number" name="minPrice" id="minPrice" class="form-input" placeholder="0 AZN">
+          </div>
+          <div class="form-group">
+            <label for="maxPrice" class="form-label">Maks qiymət</label>
+            <input type="number" name="maxPrice" id="maxPrice" class="form-input" placeholder="100 000 AZN">
+          </div>
+          <div class="form-group">
+            <label for="minYear" class="form-label">Min il</label>
+            <input type="number" name="minYear" id="minYear" class="form-input" placeholder="2000">
+          </div>
+          <div class="form-group">
+            <label for="maxYear" class="form-label">Maks il</label>
+            <input type="number" name="maxYear" id="maxYear" class="form-input" placeholder="2026">
+          </div>
+        </div>
+        <button type="submit" class="btn btn--primary btn--lg search-form__btn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          Axtar
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- premium section -->
+  <section class="section">
+    <div class="container">
+      <div class="section__header">
+        <h2 class="section__title">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          Premium elanlar
+        </h2>
+        <a href="/search" class="section__link">Hamısına bax →</a>
+      </div>
+      <div class="car-grid">
+        <% premiumCars.forEach(car => { %>
+          <%- include('partials/car-card', { car }) %>
+        <% }) %>
+      </div>
+    </div>
+  </section>
+
+  <!-- latest cars -->
+  <section class="section section--gray">
+    <div class="container">
+      <div class="section__header">
+        <h2 class="section__title">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          Son elanlar
+        </h2>
+        <a href="/search" class="section__link">Hamısına bax →</a>
+      </div>
+      <div class="car-grid">
+        <% latestCars.forEach(car => { %>
+          <%- include('partials/car-card', { car }) %>
+        <% }) %>
+      </div>
+    </div>
+  </section>
+</main>
+
+<%- include('partials/footer') %>

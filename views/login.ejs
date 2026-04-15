@@ -1,0 +1,49 @@
+<%- include('partials/header') %>
+
+  <main>
+    <div class="auth-page">
+      <div class="auth-card">
+        <div class="auth-card__header">
+          <h1 class="auth-card__title">Daxil ol</h1>
+          <p class="auth-card__subtitle">Hesabınıza daxil olun və elanlarınızı idarə edin</p>
+        </div>
+
+        <form class="auth-form" action="/login" method="POST">
+          <% if (typeof error !== 'undefined' && error) { %>
+            <div class="auth-alert auth-alert--error"><%= error %></div>
+          <% } %>
+
+          <div class="form-group">
+            <label class="form-label" for="email">E-poçt <span class="required">*</span></label>
+            <input class="form-input" type="email" id="email" name="email" placeholder="nümunə@mail.com" required>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="password">Şifrə <span class="required">*</span></label>
+            <input class="form-input" type="password" id="password" name="password" placeholder="Şifrənizi daxil edin" required>
+          </div>
+
+          <div class="auth-form__options">
+            <label class="checkbox-label">
+              <input type="checkbox" name="remember" class="checkbox-input">
+              <span class="checkbox-custom"></span>
+              Məni xatırla
+            </label>
+            <a href="#" class="auth-form__forgot">Şifrəni unutdum?</a>
+          </div>
+
+          <button type="submit" class="btn btn--primary btn--lg btn--block">Daxil ol</button>
+        </form>
+
+        <div class="auth-card__divider">
+          <span>və ya</span>
+        </div>
+
+        <p class="auth-card__footer-text">
+          Hesabınız yoxdur? <a href="/register" class="auth-link">Qeydiyyatdan keçin</a>
+        </p>
+      </div>
+    </div>
+  </main>
+
+<%- include('partials/footer') %>

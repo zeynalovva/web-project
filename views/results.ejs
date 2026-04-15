@@ -1,0 +1,117 @@
+<%- include('partials/header') %>
+
+<main>
+  <div class="container results-page">
+    <!-- filter -->
+    <aside class="filters">
+      <h3 class="filters__title">Filtrlər</h3>
+      <form action="/search" method="GET" class="filters__form">
+        <div class="form-group">
+          <label for="f-make" class="form-label">Marka</label>
+          <select name="make" id="f-make" class="form-select">
+            <option value="">Hamısı</option>
+            <% makes.forEach(m => { %>
+              <option value="<%= m %>" <%= query.make === m ? 'selected' : '' %>><%= m %></option>
+            <% }) %>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="f-model" class="form-label">Model</label>
+          <input type="text" name="model" id="f-model" class="form-input" value="<%= query.model || '' %>" placeholder="Model adı">
+        </div>
+
+        <div class="form-group">
+          <label for="f-city" class="form-label">Şəhər</label>
+          <select name="city" id="f-city" class="form-select">
+            <option value="">Hamısı</option>
+            <% cities.forEach(c => { %>
+              <option value="<%= c %>" <%= query.city === c ? 'selected' : '' %>><%= c %></option>
+            <% }) %>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="f-bodyType" class="form-label">Ban növü</label>
+          <select name="bodyType" id="f-bodyType" class="form-select">
+            <option value="">Hamısı</option>
+            <% bodyTypes.forEach(b => { %>
+              <option value="<%= b %>" <%= query.bodyType === b ? 'selected' : '' %>><%= b %></option>
+            <% }) %>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="f-fuelType" class="form-label">Yanacaq növü</label>
+          <select name="fuelType" id="f-fuelType" class="form-select">
+            <option value="">Hamısı</option>
+            <% fuelTypes.forEach(f => { %>
+              <option value="<%= f %>" <%= query.fuelType === f ? 'selected' : '' %>><%= f %></option>
+            <% }) %>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="f-transmission" class="form-label">Sürətlər qutusu</label>
+          <select name="transmission" id="f-transmission" class="form-select">
+            <option value="">Hamısı</option>
+            <% transmissions.forEach(t => { %>
+              <option value="<%= t %>" <%= query.transmission === t ? 'selected' : '' %>><%= t %></option>
+            <% }) %>
+          </select>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group form-group--half">
+            <label for="f-minPrice" class="form-label">Min qiymət</label>
+            <input type="number" name="minPrice" id="f-minPrice" class="form-input" value="<%= query.minPrice || '' %>" placeholder="0">
+          </div>
+          <div class="form-group form-group--half">
+            <label for="f-maxPrice" class="form-label">Maks qiymət</label>
+            <input type="number" name="maxPrice" id="f-maxPrice" class="form-input" value="<%= query.maxPrice || '' %>" placeholder="100000">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group form-group--half">
+            <label for="f-minYear" class="form-label">Min il</label>
+            <input type="number" name="minYear" id="f-minYear" class="form-input" value="<%= query.minYear || '' %>" placeholder="2000">
+          </div>
+          <div class="form-group form-group--half">
+            <label for="f-maxYear" class="form-label">Maks il</label>
+            <input type="number" name="maxYear" id="f-maxYear" class="form-input" value="<%= query.maxYear || '' %>" placeholder="2026">
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn--primary btn--block">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          Axtar
+        </button>
+        <a href="/search" class="btn btn--outline btn--block" style="margin-top:8px;">Filtrləri sıfırla</a>
+      </form>
+    </aside>
+
+    <!-- car grids -->
+    <section class="results">
+      <div class="results__header">
+        <h2 class="results__title">Axtarış nəticələri</h2>
+        <span class="results__count"><%= results.length %> elan tapıldı</span>
+      </div>
+
+      <% if (results.length === 0) { %>
+        <div class="results__empty">
+          <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#ccc" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <p>Heç bir elan tapılmadı. Filtrləri dəyişdirərək yenidən cəhd edin.</p>
+        </div>
+      <% } else { %>
+        <div class="car-grid car-grid--results">
+          <% results.forEach(car => { %>
+            <%- include('partials/car-card', { car }) %>
+          <% }) %>
+        </div>
+      <% } %>
+    </section>
+  </div>
+</main>
+
+<%- include('partials/footer') %>

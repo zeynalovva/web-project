@@ -1,0 +1,58 @@
+<%- include('partials/header') %>
+
+  <main>
+    <div class="auth-page">
+      <div class="auth-card">
+        <div class="auth-card__header">
+          <h1 class="auth-card__title">Qeydiyyat</h1>
+          <p class="auth-card__subtitle">Yeni hesab yaradın və avtomobilinizi satışa çıxarın</p>
+        </div>
+
+        <form class="auth-form" action="/register" method="POST">
+          <% if (typeof error !== 'undefined' && error) { %>
+            <div class="auth-alert auth-alert--error"><%= error %></div>
+          <% } %>
+
+          <div class="form-group">
+            <label class="form-label" for="fullName">Ad və Soyad <span class="required">*</span></label>
+            <input class="form-input" type="text" id="fullName" name="fullName" placeholder="Adınız Soyadınız" required>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="email">E-poçt <span class="required">*</span></label>
+            <input class="form-input" type="email" id="email" name="email" placeholder="nümunə@mail.com" required>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="phone">Telefon nömrəsi <span class="required">*</span></label>
+            <input class="form-input" type="tel" id="phone" name="phone" placeholder="+994 50 123 45 67" required>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group form-group--half">
+              <label class="form-label" for="password">Şifrə <span class="required">*</span></label>
+              <input class="form-input" type="password" id="password" name="password" placeholder="Minimum 6 simvol" required minlength="6">
+            </div>
+            <div class="form-group form-group--half">
+              <label class="form-label" for="confirmPassword">Şifrəni təsdiqlə <span class="required">*</span></label>
+              <input class="form-input" type="password" id="confirmPassword" name="confirmPassword" placeholder="Şifrəni təkrarlayın" required minlength="6">
+            </div>
+          </div>
+
+
+          <button type="submit" class="btn btn--primary btn--lg btn--block">Qeydiyyatdan keç</button>
+        </form>
+
+        <div class="auth-card__divider">
+          <span>və ya</span>
+        </div>
+
+
+        <p class="auth-card__footer-text">
+          Artıq hesabınız var? <a href="/login" class="auth-link">Daxil olun</a>
+        </p>
+      </div>
+    </div>
+  </main>
+
+<%- include('partials/footer') %>

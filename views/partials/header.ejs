@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TurboAZ – Avtomobil alqı-satqı platforması</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="container header__inner">
+      <a href="/" class="logo">
+        <span class="logo__icon">🚗</span>
+        <span class="logo__text">Turbo<span class="logo__accent">.az</span></span>
+      </a>
+
+      <nav class="nav">
+        <a href="/" class="nav__link <%= currentPage === 'home' ? 'nav__link--active' : '' %>">Ana səhifə</a>
+        <a href="/search" class="nav__link <%= currentPage === 'search' ? 'nav__link--active' : '' %>">Bütün elanlar</a>
+      </nav>
+
+      <div class="header__actions">
+        <a href="/create" class="btn btn--primary">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 2v12M2 8h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          Elan yerləşdir
+        </a>
+        <% if (typeof user !== 'undefined' && user) { %>
+          <div class="user-menu">
+            <button class="btn btn--outline btn--user" id="userMenuBtn">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              <%= user.fullName.split(' ')[0] %>
+              <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M3 5l3 3 3-3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <div class="user-dropdown" id="userDropdown">
+              <div class="user-dropdown__header">
+                <span class="user-dropdown__name"><%= user.fullName %></span>
+                <span class="user-dropdown__email"><%= user.email %></span>
+              </div>
+              <div class="user-dropdown__divider"></div>
+              <a href="/logout" class="user-dropdown__link user-dropdown__link--danger">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+                Çıxış
+              </a>
+            </div>
+          </div>
+        <% } else { %>
+          <a href="/login" class="btn btn--outline btn--login">Daxil ol</a>
+        <% } %>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile menu -->
+    <div class="mobile-nav" id="mobileNav">
+      <a href="/" class="mobile-nav__link">Ana səhifə</a>
+      <a href="/search" class="mobile-nav__link">Bütün elanlar</a>
+      <a href="/create" class="mobile-nav__link">Elan yerləşdir</a>
+      <% if (typeof user !== 'undefined' && user) { %>
+        <a href="/profile" class="mobile-nav__link">Profilim</a>
+        <a href="/my-ads" class="mobile-nav__link">Elanlarım</a>
+        <a href="/favorites" class="mobile-nav__link">Seçilmişlər</a>
+        <a href="/logout" class="mobile-nav__link mobile-nav__link--danger">Çıxış</a>
+      <% } else { %>
+        <a href="/login" class="mobile-nav__link">Daxil ol</a>
+        <a href="/register" class="mobile-nav__link">Qeydiyyat</a>
+      <% } %>
+    </div>
+  </header>

@@ -1,0 +1,182 @@
+<%- include('partials/header') %>
+
+<main>
+  <div class="container">
+    <nav class="breadcrumb">
+      <a href="/">Ana səhifə</a>
+      <span class="breadcrumb__sep">›</span>
+      <span>Elan yerləşdir</span>
+    </nav>
+
+    <div class="create-page">
+      <h1 class="create-page__title">Yeni elan yerləşdir</h1>
+      <p class="create-page__subtitle">Avtomobilinizin məlumatlarını daxil edin</p>
+
+      <form action="/create" method="POST" class="create-form" id="createAdForm" enctype="multipart/form-data">
+
+        <fieldset class="create-form__section">
+          <legend class="create-form__legend">Avtomobil məlumatları</legend>
+
+          <div class="create-form__grid">
+            <div class="form-group">
+              <label for="c-make" class="form-label">Marka <span class="required">*</span></label>
+              <select name="make" id="c-make" class="form-select" required>
+                <option value="">Seçin</option>
+                <% makes.forEach(m => { %>
+                  <option value="<%= m %>"><%= m %></option>
+                <% }) %>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="c-model" class="form-label">Model <span class="required">*</span></label>
+              <input type="text" name="model" id="c-model" class="form-input" placeholder="Məs: E 220 d" required>
+            </div>
+
+            <div class="form-group">
+              <label for="c-year" class="form-label">Buraxılış ili <span class="required">*</span></label>
+              <input type="number" name="year" id="c-year" class="form-input" placeholder="2024" min="1950" max="2026" required>
+            </div>
+
+            <div class="form-group">
+              <label for="c-bodyType" class="form-label">Ban növü <span class="required">*</span></label>
+              <select name="bodyType" id="c-bodyType" class="form-select" required>
+                <option value="">Seçin</option>
+                <% bodyTypes.forEach(b => { %>
+                  <option value="<%= b %>"><%= b %></option>
+                <% }) %>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="c-color" class="form-label">Rəng <span class="required">*</span></label>
+              <select name="color" id="c-color" class="form-select" required>
+                <option value="">Seçin</option>
+                <% colors.forEach(c => { %>
+                  <option value="<%= c %>"><%= c %></option>
+                <% }) %>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="c-city" class="form-label">Şəhər <span class="required">*</span></label>
+              <select name="city" id="c-city" class="form-select" required>
+                <option value="">Seçin</option>
+                <% cities.forEach(c => { %>
+                  <option value="<%= c %>"><%= c %></option>
+                <% }) %>
+              </select>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset class="create-form__section">
+          <legend class="create-form__legend">Mühərrik və ötürücü</legend>
+
+          <div class="create-form__grid">
+            <div class="form-group">
+              <label for="c-engine" class="form-label">Mühərrik həcmi <span class="required">*</span></label>
+              <input type="text" name="engine" id="c-engine" class="form-input" placeholder="Məs: 2.0 L" required>
+            </div>
+
+            <div class="form-group">
+              <label for="c-enginePower" class="form-label">Mühərrik gücü (a.g.)</label>
+              <input type="number" name="enginePower" id="c-enginePower" class="form-input" placeholder="194" min="0">
+            </div>
+
+            <div class="form-group">
+              <label for="c-fuelType" class="form-label">Yanacaq növü <span class="required">*</span></label>
+              <select name="fuelType" id="c-fuelType" class="form-select" required>
+                <option value="">Seçin</option>
+                <% fuelTypes.forEach(f => { %>
+                  <option value="<%= f %>"><%= f %></option>
+                <% }) %>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="c-transmission" class="form-label">Sürətlər qutusu <span class="required">*</span></label>
+              <select name="transmission" id="c-transmission" class="form-select" required>
+                <option value="">Seçin</option>
+                <% transmissions.forEach(t => { %>
+                  <option value="<%= t %>"><%= t %></option>
+                <% }) %>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="c-mileage" class="form-label">Yürüş (km) <span class="required">*</span></label>
+              <input type="number" name="mileage" id="c-mileage" class="form-input" placeholder="45000" min="0" required>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Vəziyyəti</label>
+              <div class="radio-group">
+                <label class="radio-label">
+                  <input type="radio" name="isNew" value="false" checked> Sürülmüş
+                </label>
+                <label class="radio-label">
+                  <input type="radio" name="isNew" value="true"> Yeni
+                </label>
+              </div>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset class="create-form__section">
+          <legend class="create-form__legend">Qiymət</legend>
+          <div class="create-form__grid">
+            <div class="form-group">
+              <label for="c-price" class="form-label">Qiymət (AZN) <span class="required">*</span></label>
+              <input type="number" name="price" id="c-price" class="form-input" placeholder="45000" min="0" required>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset class="create-form__section">
+          <legend class="create-form__legend">Şəkillər</legend>
+          <div class="image-upload" id="imageUpload">
+            <div class="image-upload__area">
+              <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#9ca3af" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+              <p class="image-upload__text">Şəkilləri bura sürükləyin və ya klikləyin</p>
+              <p class="image-upload__hint">Maksimum 10 şəkil, hər biri 5MB-a qədər</p>
+              <input type="file" name="images" id="imageInput" class="image-upload__input" multiple accept="image/*">
+            </div>
+            <div class="image-upload__preview" id="imagePreview"></div>
+          </div>
+        </fieldset>
+
+        <fieldset class="create-form__section">
+          <legend class="create-form__legend">Əlavə məlumat</legend>
+          <div class="form-group">
+            <label for="c-description" class="form-label">Təsvir</label>
+            <textarea name="description" id="c-description" class="form-textarea" rows="5" placeholder="Avtomobiliniz haqqında əlavə məlumat yazın..."></textarea>
+          </div>
+        </fieldset>
+
+        <fieldset class="create-form__section">
+          <legend class="create-form__legend">Əlaqə məlumatları</legend>
+          <div class="create-form__grid">
+            <div class="form-group">
+              <label for="c-sellerName" class="form-label">Ad, Soyad <span class="required">*</span></label>
+              <input type="text" name="sellerName" id="c-sellerName" class="form-input" placeholder="Ad Soyad" required>
+            </div>
+            <div class="form-group">
+              <label for="c-sellerPhone" class="form-label">Telefon <span class="required">*</span></label>
+              <input type="tel" name="sellerPhone" id="c-sellerPhone" class="form-input" placeholder="+994 50 123 45 67" required>
+            </div>
+          </div>
+        </fieldset>
+
+        <div class="create-form__actions">
+          <button type="submit" class="btn btn--primary btn--lg">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2 11 13"/><path d="m22 2-7 20-4-9-9-4z"/></svg>
+            Elanı yerləşdir
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</main>
+
+<%- include('partials/footer') %>
